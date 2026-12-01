@@ -2,7 +2,8 @@
   <div class="col-sm-12">
     <h3>Routing</h3>
     <p class="text-muted">
-      Read-only. Manage routes from the Rails console.
+      <strong>Park</strong> holds a class's jobs in <code><%= h @parked_queue %></code> (reversible);
+      <strong>blackhole</strong> drops them. Read-only: manage routes from the Rails console.
       <a href="https://github.com/neetozone/sidekiq-routing#manual-routing--incident-response" target="_blank" rel="noopener noreferrer">Details in the README</a>.
     </p>
   </div>
@@ -37,6 +38,11 @@
 <% end %>
 
 <h4>Parking queue: <code><%= h @parked_queue %></code> (<%= @parked_size %> jobs)</h4>
+<% if @parked_size.positive? %>
+  <p class="text-muted">
+    Recover with <code>process_parked</code>; for very large backlogs, run a worker on this queue instead.
+  </p>
+<% end %>
 
 <% if @breakdown_sample && @parked_size > @breakdown_sample %>
   <p class="text-muted">Breakdown of the first <%= @breakdown_sample %> jobs.</p>
