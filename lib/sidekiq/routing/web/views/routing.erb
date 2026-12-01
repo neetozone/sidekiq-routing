@@ -1,7 +1,10 @@
 <div class="row header">
   <div class="col-sm-12">
     <h3>Routing</h3>
-    <p class="text-muted">Read-only. Manage routes from the Rails console; see the gem README.</p>
+    <p class="text-muted">
+      Read-only. Manage routes from the Rails console.
+      <a href="https://github.com/neetozone/sidekiq-routing#manual-routing--incident-response" target="_blank" rel="noopener noreferrer">Details in the README</a>.
+    </p>
   </div>
 </div>
 
@@ -13,18 +16,16 @@
     <thead>
       <tr>
         <th>Job class</th>
-        <th><abbr title="park: jobs are held in the parking queue (reversible). blackhole: jobs are dropped.">Mode</abbr></th>
-        <th><abbr title="When the route was set (UTC)">Since</abbr></th>
+        <th>Mode</th>
+        <th>Since</th>
       </tr>
     </thead>
     <tbody>
       <% @routes.sort.each do |class_name, info| %>
-        <% blackhole = info["mode"] == "blackhole" %>
         <tr>
           <td><code><%= h class_name %></code></td>
           <td>
-            <span class="label <%= blackhole ? "label-danger" : "label-warning" %>"
-                  title="<%= blackhole ? "Jobs are dropped and cannot be recovered" : "Jobs are held in the parking queue; reversible" %>">
+            <span class="label <%= info["mode"] == "blackhole" ? "label-danger" : "label-warning" %>">
               <%= h info["mode"] %>
             </span>
           </td>
@@ -35,7 +36,7 @@
   </table>
 <% end %>
 
-<h4><abbr title="Worker-less queue holding parked jobs. The count is exact.">Parking queue</abbr>: <code><%= h @parked_queue %></code> (<%= @parked_size %> jobs)</h4>
+<h4>Parking queue: <code><%= h @parked_queue %></code> (<%= @parked_size %> jobs)</h4>
 
 <% if @breakdown_sample && @parked_size > @breakdown_sample %>
   <p class="text-muted">Breakdown of the first <%= @breakdown_sample %> jobs.</p>
@@ -46,8 +47,8 @@
     <thead>
       <tr>
         <th>Job class</th>
-        <th><abbr title="Parked jobs of this class in the breakdown">Parked</abbr></th>
-        <th><abbr title="Queue each job returns to on process_parked; unknown ones go to the fallback queue">By original queue</abbr></th>
+        <th>Parked</th>
+        <th>By original queue</th>
       </tr>
     </thead>
     <tbody>
