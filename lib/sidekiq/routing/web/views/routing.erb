@@ -13,8 +13,8 @@
     <thead>
       <tr>
         <th>Job class</th>
-        <th>Mode</th>
-        <th>Since</th>
+        <th><abbr title="park: jobs are held in the parking queue (reversible). blackhole: jobs are dropped.">Mode</abbr></th>
+        <th><abbr title="When the route was set (UTC)">Since</abbr></th>
       </tr>
     </thead>
     <tbody>
@@ -24,7 +24,7 @@
           <td><code><%= h class_name %></code></td>
           <td>
             <span class="label <%= blackhole ? "label-danger" : "label-warning" %>"
-                  title="<%= blackhole ? "Jobs are dropped" : "Jobs wait in the parking queue" %>">
+                  title="<%= blackhole ? "Jobs are dropped and cannot be recovered" : "Jobs are held in the parking queue; reversible" %>">
               <%= h info["mode"] %>
             </span>
           </td>
@@ -35,7 +35,7 @@
   </table>
 <% end %>
 
-<h4>Parking queue: <code><%= h @parked_queue %></code> (<%= @parked_size %> jobs)</h4>
+<h4><abbr title="Worker-less queue holding parked jobs. The count is exact.">Parking queue</abbr>: <code><%= h @parked_queue %></code> (<%= @parked_size %> jobs)</h4>
 
 <% if @breakdown_sample && @parked_size > @breakdown_sample %>
   <p class="text-muted">Breakdown of the first <%= @breakdown_sample %> jobs.</p>
@@ -46,8 +46,8 @@
     <thead>
       <tr>
         <th>Job class</th>
-        <th>Parked</th>
-        <th>By original queue</th>
+        <th><abbr title="Parked jobs of this class in the breakdown">Parked</abbr></th>
+        <th><abbr title="Queue each job returns to on process_parked">By original queue</abbr></th>
       </tr>
     </thead>
     <tbody>
