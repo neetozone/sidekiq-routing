@@ -1,10 +1,13 @@
 <div class="row header">
   <div class="col-sm-12">
     <h3>Routing</h3>
+    <div class="alert">
+      Read-only. Manage routes from the Rails console.
+      <a href="https://github.com/neetozone/sidekiq-routing#manual-routing--incident-response" target="_blank" rel="noopener noreferrer">Details in the README</a>.
+    </div>
     <p class="text-muted">
       <strong>Park</strong> holds a class's jobs in <code><%= h @parked_queue %></code> (reversible);
-      <strong>blackhole</strong> drops them. Read-only: manage routes from the Rails console.
-      <a href="https://github.com/neetozone/sidekiq-routing#manual-routing--incident-response" target="_blank" rel="noopener noreferrer">Details in the README</a>.
+      <strong>blackhole</strong> drops them.
     </p>
   </div>
 </div>
@@ -54,7 +57,7 @@
       <tr>
         <th>Job class</th>
         <th>Parked</th>
-        <th>By original queue</th>
+        <th>Original queue</th>
       </tr>
     </thead>
     <tbody>
@@ -63,8 +66,13 @@
           <td><code><%= h class_name %></code></td>
           <td><%= stats["count"] %></td>
           <td>
-            <% stats["by_original_queue"].sort.each do |queue, count| %>
-              <%= h queue %>: <%= count %><br/>
+            <% queues = stats["by_original_queue"].sort %>
+            <% if queues.one? %>
+              <%= h queues.first.first %>
+            <% else %>
+              <% queues.each do |queue, count| %>
+                <%= h queue %>: <%= count %><br/>
+              <% end %>
             <% end %>
           </td>
         </tr>
