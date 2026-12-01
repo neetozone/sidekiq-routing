@@ -197,7 +197,7 @@ require "sidekiq/routing/web" # registers the "Routing" tab
 mount Sidekiq::Web => "/sidekiq"
 ```
 
-![The Routing tab with one parked and one blackholed class](docs/routing-tab.png)
+![The Routing tab with one parked and one blackholed class](https://raw.githubusercontent.com/neetozone/sidekiq-routing/main/docs/routing-tab.png)
 
 ## Configuration reference
 
