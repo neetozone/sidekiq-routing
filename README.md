@@ -132,6 +132,10 @@ so if it later fails it retries to that queue — not back to the parking queue.
 Jobs with no stamped original queue go to `process_parked_fallback_queue`
 (`"default"`).
 
+`process_parked` suits a modest backlog. For hundreds of thousands of parked
+jobs, run a worker on the parking queue to drain them in place instead of
+moving them.
+
 ## Auto rerouting — capacity management
 
 Optionally, move *noisy-neighbor* job classes between SLA tiers automatically
@@ -182,6 +186,8 @@ the next tier. `RerouteJob` itself is excluded from rerouting by default.
 A read-only "Routing" tab for Sidekiq Web shows active routes and parking-queue
 depth/breakdown. Every mutating action stays on the console API — the tab never
 exposes park/blackhole/unpark/sweep, so destructive operations stay deliberate.
+The per-class breakdown scans at most `breakdown_sample_size` jobs; the queue
+count above it is always the exact total.
 
 Require it only where you mount Sidekiq Web:
 
@@ -191,7 +197,7 @@ require "sidekiq/routing/web" # registers the "Routing" tab
 mount Sidekiq::Web => "/sidekiq"
 ```
 
-<img width="2964" height="1550" alt="CleanShot 2026-06-26 at 13 59 49@2x" src="https://github.com/user-attachments/assets/8da1149d-c76d-47d6-8be6-7aef921d54ea" />
+![The Routing tab with one parked and one blackholed class](https://raw.githubusercontent.com/neetozone/sidekiq-routing/main/docs/routing-tab.png)
 
 ## Configuration reference
 
